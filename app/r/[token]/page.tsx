@@ -1,6 +1,7 @@
 'use client'
 import { useParams } from 'next/navigation'
 import { useState } from 'react'
+import Image from 'next/image'
 
 type Result = { giver: string; receiver: { name: string; image: string }; views: string[] }
 
@@ -36,7 +37,8 @@ export default function Reveal() {
       {noImg ? (
         <div className="mono">{res.receiver.name[0]}</div>
       ) : (
-        <img className="portrait" src={res.receiver.image} alt={res.receiver.name} onError={() => setNoImg(true)} />
+        // next/image: the originals are ~2 MB PNGs, Vercel serves a resized version
+        <Image className="portrait" src={res.receiver.image} alt={res.receiver.name} width={640} height={954} sizes="(max-width: 520px) 90vw, 320px" priority onError={() => setNoImg(true)} />
       )}
       <div className="big">{res.receiver.name}</div>
       <p>¡Shhh! Que no se entere nadie.</p>

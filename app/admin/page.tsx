@@ -72,6 +72,16 @@ export default function Admin() {
               ))}
             </tbody>
           </table>
+          <button
+            className="ghost"
+            style={{ marginTop: 16 }}
+            onClick={() => {
+              const email = prompt('¿A qué correo envío la prueba?')
+              if (email) act({ action: 'test', email }, `¿Enviar un correo de prueba a ${email}?`)
+            }}
+          >
+            Enviar correo de prueba
+          </button>
           {data.drawn ? (
             <p className="msg ok">Sorteo hecho el {new Date(data.drawn.at).toLocaleString('es-ES')}. Correos enviados.</p>
           ) : (

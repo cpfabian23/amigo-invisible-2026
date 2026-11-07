@@ -55,12 +55,19 @@ export default function Register() {
         </form>
       )}
 
-      <div className="chips">
-        {data.people.map((p) => (
-          <span key={p.id} className={`chip ${p.registered ? 'on' : ''}`}>
-            {p.name}
-          </span>
-        ))}
+      <h2 className="row-title">Quién se ha apuntado</h2>
+      <div className="carousel">
+        {[...data.people]
+          .sort((a, b) => +b.registered - +a.registered)
+          .map((p) => (
+            <figure key={p.id} className={`face ${p.registered ? 'on' : ''}`}>
+              <img src={`/ilustraciones/${p.id}-small.png`} alt={p.name} width={300} height={447} loading="lazy" />
+              <figcaption>
+                {p.name}
+                <small>{p.registered ? '✓ apuntado' : 'pendiente'}</small>
+              </figcaption>
+            </figure>
+          ))}
       </div>
     </>
   )

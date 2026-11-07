@@ -53,6 +53,18 @@ export async function POST(req: Request) {
     return Response.json({ ok: true })
   }
 
+  // Real template + real Resend config, but no draw: the link just points to the home page.
+  if (body.action === 'test') {
+    const to = String(body.email ?? '').trim()
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to)) return Response.json({ error: 'Correo no válido' }, { status: 400 })
+    try {
+      await sendAll([message({ id: 'prueba', name: 'Prueba' }, to, appUrl())])
+    } catch (e) {
+      return Response.json({ error: (e as Error).message }, { status: 500 })
+    }
+    return Response.json({ ok: true })
+  }
+
   if (body.action === 'resend') {
     const p = byId(body.id)
     const reg = p && (await kv.get<Registration>(`p:${p.id}`))
