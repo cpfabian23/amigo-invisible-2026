@@ -57,4 +57,4 @@ export function isAdmin(req: Request) {
   return timingSafeEqual(h(req.headers.get('x-admin-key') ?? ''), h(want))
 }
 
-export type Registration = { email: string; at: string; emailId?: string }
+export type Registration = { email: string; at: string; hints?: string; emailId?: string }

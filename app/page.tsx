@@ -7,6 +7,7 @@ export default function Register() {
   const [data, setData] = useState<{ drawn: boolean; people: P[] }>()
   const [id, setId] = useState('')
   const [email, setEmail] = useState('')
+  const [hints, setHints] = useState('')
   const [msg, setMsg] = useState<{ ok: boolean; text: string }>()
 
   const load = () => fetch('/api/register').then((r) => r.json()).then(setData)
@@ -14,11 +15,11 @@ export default function Register() {
 
   async function submit(e: React.FormEvent) {
     e.preventDefault()
-    const r = await fetch('/api/register', { method: 'POST', body: JSON.stringify({ id, email }) })
+    const r = await fetch('/api/register', { method: 'POST', body: JSON.stringify({ id, email, hints }) })
     const j = await r.json()
     const who = data?.people.find((p) => p.id === id)
     setMsg(r.ok ? { ok: true, text: `¡${who?.name} apuntado! Cuando estemos todos llegará el correo.` } : { ok: false, text: j.error })
-    if (r.ok) setEmail(''), load()
+    if (r.ok) setEmail(''), setHints(''), load()
   }
 
   if (!data) return <p className="sub">Cargando…</p>
@@ -49,6 +50,16 @@ export default function Register() {
           </select>
           <label htmlFor="email">{sel?.guardian ? `Correo de ${sel.guardian} (recibe el de ${sel.name})` : 'Tu correo'}</label>
           <input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="email" />
+          <label htmlFor="hints">{sel?.guardian ? `Pistas para el regalo de ${sel.name}` : 'Pistas para tu regalo'} <small className="opt">(opcional)</small></label>
+          <textarea
+            id="hints"
+            rows={3}
+            maxLength={500}
+            value={hints}
+            onChange={(e) => setHints(e.target.value)}
+            placeholder="Ej.: me encanta el café, leo novela negra, talla M…"
+          />
+          <p className="help">Solo lo verá quien te toque, al descubrir su resultado.</p>
           <button className="wide" disabled={!id}>Apuntarme</button>
           {msg && <p className={`msg ${msg.ok ? 'ok' : 'err'}`}>{msg.text}</p>}
           {sel?.registered && !msg && <p className="msg ok">{sel.name} ya está apuntado. Si vuelves a enviar, se cambia el correo.</p>}

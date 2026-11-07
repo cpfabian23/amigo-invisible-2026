@@ -3,7 +3,7 @@ import { useParams } from 'next/navigation'
 import { useState } from 'react'
 import Image from 'next/image'
 
-type Result = { giver: string; receiver: { name: string; image: string }; views: string[] }
+type Result = { giver: string; receiver: { name: string; image: string; hints: string }; views: string[] }
 
 const fmt = (iso: string) =>
   new Date(iso).toLocaleString('es-ES', { timeZone: 'Europe/Madrid', dateStyle: 'medium', timeStyle: 'short' })
@@ -42,6 +42,10 @@ export default function Reveal() {
       )}
       <div className="big">{res.receiver.name}</div>
       <p>¡Shhh! Que no se entere nadie.</p>
+      <div className="hints">
+        <strong>🎁 Pistas de {res.receiver.name}</strong>
+        <p>{res.receiver.hints || 'No ha dejado pistas… ¡a usar la imaginación!'}</p>
+      </div>
       {earlier.length === 0 ? (
         <p className="note fresh">✓ Es la primera vez que se abre este resultado. Nadie más lo ha visto.</p>
       ) : (

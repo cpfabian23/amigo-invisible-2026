@@ -22,7 +22,12 @@ h1 { font-size: 34px; margin: 0 0 4px; }
 .sub { color: var(--muted); margin: 0 0 28px; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 24px; margin-bottom: 20px; }
 label { display: block; font-weight: 600; margin: 14px 0 6px; }
-select, input { width: 100%; font: inherit; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); }
+textarea { resize: vertical; }
+.opt { font-weight: 400; color: var(--muted); }
+.help { font-size: 14px; color: var(--muted); margin: 6px 0 0; }
+.hints { text-align: left; background: #fbf5e3; border: 1px dashed var(--gold); border-radius: 12px; padding: 14px 16px; margin-top: 16px; }
+.hints p { margin: 6px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+select, input, textarea { width: 100%; font: inherit; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); }
 button { font: inherit; border: 0; border-radius: 999px; padding: 12px 22px; background: var(--berry); color: #fff; cursor: pointer; }
 button:disabled { opacity: .45; cursor: default; }
 button.ghost { background: transparent; color: var(--pine); border: 1px solid var(--line); padding: 6px 14px; font-size: 14px; }
