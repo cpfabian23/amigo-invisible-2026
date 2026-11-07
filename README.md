@@ -8,7 +8,7 @@ Cada uno se apunta con su correo, se hace el sorteo y a cada uno le llega un enl
 2. En el proyecto de Vercel → **Storage** → **Upstash Redis** (Marketplace) → créalo y conéctalo al proyecto. Añade solo `KV_REST_API_URL` y `KV_REST_API_TOKEN`.
 3. En **Settings → Environment Variables** añade:
    - `RESEND_API_KEY` — una API key de Resend con permiso de envío.
-   - `ADMIN_KEY` — una clave larga que solo sabrás tú (para `/admin`).
+   - `ADMIN_KEY` — una clave larga que solo sabrás tú (para `/admin`). En mi local en un txt.
    - Opcionales: `EMAIL_FROM` (por defecto `Amigo Invisible <amigoinvisible@mikel-landa-etxea.com>`) y `APP_URL` si usas un dominio propio.
 4. Redeploy para que coja las variables.
 
