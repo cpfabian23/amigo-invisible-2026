@@ -38,16 +38,23 @@ export default function Register() {
         </div>
       ) : (
         <form className="card" onSubmit={submit}>
-          <label htmlFor="who">¿Quién eres?</label>
-          <select id="who" value={id} onChange={(e) => setId(e.target.value)} required>
-            <option value="">Elige tu nombre</option>
-            {data.people.map((p) => (
-              <option key={p.id} value={p.id}>
-                {p.name}
-                {p.registered ? ' ✓' : ''}
-              </option>
-            ))}
-          </select>
+          <fieldset>
+            <legend>¿Quién eres?</legend>
+            {/* ponytail: native radios styled as avatars, keyboard + screen reader for free */}
+            <div className="carousel in-card">
+              {data.people.map((p) => (
+                <label key={p.id} className="face pick">
+                  <input type="radio" name="who" value={p.id} checked={id === p.id} onChange={() => (setId(p.id), setMsg(undefined))} />
+                  <img src={`/ilustraciones/${p.id}-small.png`} alt="" width={300} height={447} loading="lazy" />
+                  <span className="cap">
+                    {p.name}
+                    <small>{p.registered ? '✓ apuntado' : 'pendiente'}</small>
+                  </span>
+                </label>
+              ))}
+            </div>
+            <p className="picked">{sel ? `¡Hola, ${sel.name}! 👋` : 'Desliza y toca tu dibujo'}</p>
+          </fieldset>
           <label htmlFor="email">{sel?.guardian ? `Correo de ${sel.guardian} (recibe el de ${sel.name})` : 'Tu correo'}</label>
           <input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required autoComplete="email" />
           <label htmlFor="hints">{sel?.guardian ? `Pistas para el regalo de ${sel.name}` : 'Pistas para tu regalo'} <small className="opt">(opcional)</small></label>
@@ -57,7 +64,7 @@ export default function Register() {
             maxLength={500}
             value={hints}
             onChange={(e) => setHints(e.target.value)}
-            placeholder="Ej.: me encanta el café, leo novela negra, talla M…"
+            placeholder="Ej.: me encanta el café, juego básquet, leo novelas, me gustan los masajes, camiseta de Messi talla M…"
           />
           <p className="help">Solo lo verá quien te toque, al descubrir su resultado.</p>
           <button className="wide" disabled={!id}>Apuntarme</button>
@@ -66,20 +73,19 @@ export default function Register() {
         </form>
       )}
 
-      <h2 className="row-title">Quién se ha apuntado</h2>
-      <div className="carousel">
-        {[...data.people]
-          .sort((a, b) => +b.registered - +a.registered)
-          .map((p) => (
-            <figure key={p.id} className={`face ${p.registered ? 'on' : ''}`}>
-              <img src={`/ilustraciones/${p.id}-small.png`} alt={p.name} width={300} height={447} loading="lazy" />
-              <figcaption>
-                {p.name}
-                <small>{p.registered ? '✓ apuntado' : 'pendiente'}</small>
-              </figcaption>
-            </figure>
-          ))}
-      </div>
+      {data.drawn && (
+        <>
+          <h2 className="row-title">Quién juega</h2>
+          <div className="carousel">
+            {data.people.map((p) => (
+              <figure key={p.id} className="face on">
+                <img src={`/ilustraciones/${p.id}-small.png`} alt="" width={300} height={447} loading="lazy" />
+                <figcaption>{p.name}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </>
+      )}
     </>
   )
 }

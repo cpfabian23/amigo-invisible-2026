@@ -37,9 +37,20 @@ button.ghost { background: transparent; color: var(--pine); border: 1px solid va
 .carousel { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -16px; padding: 4px 16px 12px; scroll-padding: 0 16px; scrollbar-width: none; }
 .carousel::-webkit-scrollbar { display: none; }
 .face { flex: 0 0 132px; margin: 0; scroll-snap-align: start; text-align: center; }
-.face img { width: 100%; height: auto; aspect-ratio: 300 / 447; object-fit: cover; border-radius: 14px; border: 3px solid var(--line); background: var(--card); filter: grayscale(1); opacity: .5; transition: filter .3s, opacity .3s; }
+.face img { width: 100%; height: auto; aspect-ratio: 300 / 447; object-fit: cover; border-radius: 14px; border: 3px solid var(--line); background: var(--card); filter: grayscale(1); opacity: .5; transition: filter .3s, opacity .3s, transform .2s; }
 .face.on img { filter: none; opacity: 1; border-color: var(--gold); }
-.face figcaption { font-weight: 600; margin-top: 6px; }
+.face figcaption, .face .cap { display: block; font-weight: 600; margin-top: 6px; }
+/* avatar picker inside the form card */
+fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+legend { font-weight: 600; padding: 0; margin-bottom: 8px; }
+.carousel.in-card { margin: 0 -24px; padding: 4px 24px 8px; scroll-padding: 0 24px; }
+.pick { cursor: pointer; position: relative; }
+.pick input { position: absolute; opacity: 0; pointer-events: none; }
+.pick img { filter: none; opacity: 1; }
+.pick input:checked ~ img { border-color: var(--berry); box-shadow: 0 0 0 3px var(--berry); transform: translateY(-3px); }
+.pick input:focus-visible ~ img { outline: 3px solid var(--pine); outline-offset: 3px; }
+.pick input:checked ~ .cap { color: var(--berry); }
+.picked { margin: 4px 0 0; font-weight: 600; color: var(--pine); }
 .face small { display: block; font-weight: 400; font-size: 13px; color: var(--muted); }
 .face.on small { color: var(--pine); }
 .msg { margin-top: 14px; font-weight: 600; }
