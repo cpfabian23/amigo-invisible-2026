@@ -83,7 +83,15 @@ export default function Admin() {
             Enviar correo de prueba
           </button>
           {data.drawn ? (
-            <p className="msg ok">Sorteo hecho el {new Date(data.drawn.at).toLocaleString('es-ES')}. Correos enviados.</p>
+            <>
+              <p className="msg ok">Sorteo hecho el {new Date(data.drawn.at).toLocaleString('es-ES')}. Correos enviados.</p>
+              <button
+                className="ghost"
+                onClick={() => act({ action: 'reset' }, 'Se borra el sorteo y todos los enlaces enviados dejan de funcionar. Los correos apuntados se conservan. ¿Reiniciar?')}
+              >
+                Reiniciar sorteo
+              </button>
+            </>
           ) : (
             <button className="wide" disabled={!all} onClick={() => act({ action: 'draw' }, 'Se hará el sorteo y se enviarán los 12 correos. No se puede repetir. ¿Seguimos?')}>
               Hacer el sorteo y enviar correos

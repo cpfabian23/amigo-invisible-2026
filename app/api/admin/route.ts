@@ -53,6 +53,22 @@ export async function POST(req: Request) {
     return Response.json({ ok: true })
   }
 
+  // Wipes the draw (assignments, views, sent-email ids) but keeps everyone's registration, so it can be redone.
+  if (body.action === 'reset') {
+    const regs = await regsOf()
+    const old = [...(await kv.keys('r:*')), ...(await kv.keys('v:*'))]
+    await Promise.all([
+      ...old.map((k) => kv.del(k)),
+      ...PEOPLE.map((p, i) => {
+        if (!regs[i]) return null
+        const { emailId, ...keep } = regs[i]!
+        return kv.set(`p:${p.id}`, keep)
+      }),
+    ])
+    await kv.del('draw')
+    return Response.json({ ok: true })
+  }
+
   // Real template + real Resend config, but no draw: the link just points to the home page.
   if (body.action === 'test') {
     const to = String(body.email ?? '').trim()

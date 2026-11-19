@@ -10,6 +10,7 @@ type KV = {
   del(k: string): Promise<unknown>
   rpush(k: string, v: string): Promise<number>
   lrange(k: string, a: number, b: number): Promise<string[]>
+  keys(pattern: string): Promise<string[]>
 }
 
 // ponytail: in-memory store only for `npm run dev` without Upstash; refuses to run on Vercel.
@@ -24,6 +25,7 @@ const memory: KV = {
   del: async (k) => local().delete(k),
   rpush: async (k, v) => local().set(k, [...(local().get(k) ?? []), v]).get(k).length,
   lrange: async (k) => local().get(k) ?? [],
+  keys: async (p) => [...local().keys()].filter((k) => k.startsWith(p.slice(0, -1))), // ponytail: only trailing `*` patterns
 }
 
 export const kv: KV = url && token ? (new Redis({ url, token }) as unknown as KV) : memory
