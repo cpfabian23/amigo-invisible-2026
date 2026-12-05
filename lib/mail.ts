@@ -45,6 +45,17 @@ export async function sendAll(msgs: Msg[]): Promise<string[]> {
   return list.map((d) => d.id)
 }
 
+// Tells the organizer WHO updated their hints (never the hints, never the pairing), to nudge the group.
+export async function notifyHints(name: string) {
+  const to = process.env.ADMIN_EMAIL
+  if (!to) return
+  const subject = `✏️ ${name} ha dejado pistas`
+  const text = `${name} ha añadido o cambiado sus pistas. Quien le regala puede volver a abrir su enlace para verlas.`
+  if (!resend) return void console.log(`[dev] aviso → ${to}: ${subject}`)
+  const { error } = await resend.emails.send({ from: FROM, to, subject, text })
+  if (error) throw new Error(error.message)
+}
+
 // Re-sends the exact stored email (same private link) without the admin ever seeing it.
 export async function resendTo(emailId: string, to: string): Promise<string> {
   if (!resend) return emailId

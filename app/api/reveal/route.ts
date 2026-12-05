@@ -1,4 +1,5 @@
 import { byId } from '@/lib/config'
+import { notifyHints } from '@/lib/mail'
 import { kv, open, tokenHash, type Registration, type Sealed } from '@/lib/store'
 
 export const dynamic = 'force-dynamic'
@@ -16,7 +17,10 @@ export async function POST(req: Request) {
   // The link proves who the giver is, so it can edit its own hints (not a view).
   if (typeof hints === 'string') {
     const mine = await kv.get<Registration>(`p:${g}`)
-    await kv.set(`p:${g}`, { ...mine!, hints: hints.trim().slice(0, 500) })
+    const clean = hints.trim().slice(0, 500)
+    await kv.set(`p:${g}`, { ...mine!, hints: clean })
+    // Hints are already saved: a failed notice must not fail the save.
+    if (clean && clean !== mine?.hints) await notifyHints(byId(g)!.name).catch((e) => console.error('notifyHints', e))
     return Response.json({ ok: true })
   }
 

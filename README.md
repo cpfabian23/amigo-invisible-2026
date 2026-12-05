@@ -9,7 +9,7 @@ Cada uno se apunta con su correo, se hace el sorteo y a cada uno le llega un enl
 3. En **Settings → Environment Variables** añade:
    - `RESEND_API_KEY` — una API key de Resend con permiso de envío.
    - `ADMIN_KEY` — una clave larga que solo sabrás tú (para `/admin`). En mi local en un txt.
-   - Opcionales: `EMAIL_FROM` (por defecto `Amigo Invisible <amigoinvisible@mikel-landa-etxea.com>`) y `APP_URL` si usas un dominio propio.
+   - Opcionales: `EMAIL_FROM` (por defecto `Amigo Invisible <amigoinvisible@mikel-landa-etxea.com>`) y `APP_URL` si usas un dominio propio. `ADMIN_EMAIL`: si lo pones, te llega un correo cada vez que alguien añade o cambia sus pistas (solo dice quién, no el contenido).
 4. Redeploy para que coja las variables.
 
 ## Ilustraciones
