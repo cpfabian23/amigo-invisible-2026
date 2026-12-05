@@ -3,7 +3,7 @@ import { useParams } from 'next/navigation'
 import { useState } from 'react'
 import Image from 'next/image'
 
-type Result = { giver: string; receiver: { name: string; image: string; hints: string }; views: string[] }
+type Result = { giver: string; receiver: { name: string; image: string; hints: string }; myHints: string; views: string[] }
 
 const fmt = (iso: string) =>
   new Date(iso).toLocaleString('es-ES', { timeZone: 'Europe/Madrid', dateStyle: 'medium', timeStyle: 'short' })
@@ -13,11 +13,19 @@ export default function Reveal() {
   const [res, setRes] = useState<Result>()
   const [err, setErr] = useState('')
   const [noImg, setNoImg] = useState(false)
+  const [mine, setMine] = useState('')
+  const [saved, setSaved] = useState<{ ok: boolean; text: string }>()
 
   async function reveal() {
     const r = await fetch('/api/reveal', { method: 'POST', body: JSON.stringify({ token }) })
     const j = await r.json()
-    r.ok ? setRes(j) : setErr(j.error)
+    r.ok ? (setRes(j), setMine(j.myHints)) : setErr(j.error)
+  }
+
+  async function saveHints(e: React.FormEvent) {
+    e.preventDefault()
+    const r = await fetch('/api/reveal', { method: 'POST', body: JSON.stringify({ token, hints: mine }) })
+    setSaved(r.ok ? { ok: true, text: '¡Pistas guardadas!' } : { ok: false, text: (await r.json()).error })
   }
 
   if (!res)
@@ -53,6 +61,22 @@ export default function Reveal() {
           Ojo: este resultado ya se había abierto antes ({earlier.map(fmt).join(', ')}). Si no fuiste tú, avisa.
         </p>
       )}
+      <form onSubmit={saveHints} style={{ textAlign: 'left' }}>
+        <label htmlFor="mine">
+          Pistas para el regalo de {res.giver} <small className="opt">(añade o cambia las tuyas)</small>
+        </label>
+        <textarea
+          id="mine"
+          rows={3}
+          maxLength={500}
+          value={mine}
+          onChange={(e) => (setMine(e.target.value), setSaved(undefined))}
+          placeholder="Ej.: me encanta el café, juego básquet, leo novelas, camiseta de Messi talla M…"
+        />
+        <p className="help">Las verá quien te regala cuando abra (o vuelva a abrir) su enlace.</p>
+        <button className="wide">Guardar mis pistas</button>
+        {saved && <p className={`msg ${saved.ok ? 'ok' : 'err'}`}>{saved.text}</p>}
+      </form>
     </div>
   )
 }
