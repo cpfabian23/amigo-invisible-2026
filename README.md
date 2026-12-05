@@ -1,4 +1,4 @@
-# Amigo Invisible 2026
+# Amigo Invisible - Córdoba 2026
 
 Cada uno se apunta con su correo, se hace el sorteo y a cada uno le llega un enlace privado para descubrir a quién le regala. Nadie (ni el admin) ve las asignaciones.
 
