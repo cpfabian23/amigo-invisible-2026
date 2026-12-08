@@ -29,7 +29,9 @@ export default function Register() {
   return (
     <>
       <h1>Amigo Invisible 2026</h1>
-      <p className="sub">Fin de año en familia · {done} de {data.people.length} apuntados</p>
+      <p className="sub">
+        Fin de año en familia · {done} de {data.people.length} apuntados · <a href="/juego">🎲 Jugar a ¿Quién es quién?</a>
+      </p>
 
       {data.drawn ? (
         <div className="card">

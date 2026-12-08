@@ -6,7 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "check": "node lib/draw.check.ts"
+    "check": "node lib/draw.check.ts && node lib/game.check.ts"
   },
   "dependencies": {
     "@upstash/redis": "^1.41.0",
