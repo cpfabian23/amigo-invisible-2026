@@ -71,3 +71,10 @@ td { padding: 8px 4px; border-top: 1px solid var(--line); }
 .stage .big { color: var(--gold); margin: 8px 0 0; }
 .stage .tiny { font-size: 13px; opacity: .6; margin: 0; }
 .count { font: 140px/1 Georgia, serif; color: var(--gold); margin: 0; }
+/* Mímica */
+.timer { font: 64px/1 Georgia, serif; color: var(--gold); margin: 0; }
+.word { font: 44px/1.2 Georgia, serif; margin: 32px 0; }
+.stage .row { display: flex; gap: 12px; }
+.stage button { font-size: 20px; padding: 16px 28px; }
+.stage button.ghost { color: #fff; border-color: rgba(255, 255, 255, .4); }
+.score { font-size: 20px; margin: 0; }

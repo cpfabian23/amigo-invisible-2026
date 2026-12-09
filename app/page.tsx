@@ -30,7 +30,7 @@ export default function Register() {
     <>
       <h1>Amigo Invisible 2026</h1>
       <p className="sub">
-        Fin de año en familia · {done} de {data.people.length} apuntados · <a href="/juego">🎲 Jugar a ¿Quién es quién?</a>
+        Fin de año en familia · {done} de {data.people.length} apuntados · Juegos: <a href="/juego">🎲 ¿Quién es quién?</a> · <a href="/mimica">🎭 Mímica</a>
       </p>
 
       {data.drawn ? (
