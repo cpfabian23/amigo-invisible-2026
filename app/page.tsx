@@ -162,6 +162,11 @@ export default function Register() {
             🎭 Mímica
           </a>
         </li>
+        <li>
+          <a style={{ textDecoration: "none" }} href="/tabu">
+            🤐 Tabú
+          </a>
+        </li>
       </ul>
     </>
   );
